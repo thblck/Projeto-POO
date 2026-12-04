@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrospectiva 2026 - Rafael Lima</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f2937}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+header h1{margin:0 0 4px;font-size:28px}header p{margin:0 0 20px;color:#6b7280}
+h2{margin:32px 0 12px;font-size:20px;border-left:4px solid #2f6fed;padding-left:10px}
+.indicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.indicador{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.indicador span{display:block;font-size:13px;color:#6b7280}.indicador b{font-size:24px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.cartao{background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:auto}
+.cartao.larga{grid-column:1/-1}.cartao h3{margin:4px 8px 10px;font-size:16px}
+@media(max-width:480px){.grade{grid-template-columns:1fr}}
+</style>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+<script>
+var CORES = ['#2f6fed','#f59e0b','#10b981','#ef4444','#8b5cf6','#06b6d4','#84cc16','#ec4899'];
+google.charts.load('current', {packages: ['corechart', 'table']});
+google.charts.setOnLoadCallback(desenhar);
+function desenhar() {
+var d1 = google.visualization.arrayToDataTable([['Mes','Livros'],['Jan',0],['Fev',0],['Mar',2],['Abr',2],['Mai',0],['Jun',1],['Jul',1],['Ago',0],['Set',1],['Out',1],['Nov',2],['Dez',0]]);
+new google.visualization.ColumnChart(document.getElementById('g1')).draw(d1, {title:'Livros concluidos por mes',legend:{position:'bottom'},colors:CORES,height:300,vAxis:{minValue:0},hAxis:{minValue:0}});
+var d2 = google.visualization.arrayToDataTable([['Mes','Minutos'],['Jan',0],['Fev',152],['Mar',168],['Abr',48],['Mai',146],['Jun',204],['Jul',90],['Ago',140],['Set',240],['Out',42],['Nov',134],['Dez',0]]);
+new google.visualization.ColumnChart(document.getElementById('g2')).draw(d2, {title:'Minutos de uso por mes',legend:{position:'bottom'},colors:CORES,height:300,vAxis:{minValue:0},hAxis:{minValue:0}});
+var d3 = google.visualization.arrayToDataTable([['Genero','Sessoes'],['Romance',1],['Fantasia',2],['Ficção científica',2],['Terror',1],['Poesia',3],['Tecnologia',4]]);
+new google.visualization.PieChart(document.getElementById('g3')).draw(d3, {title:'Sessoes de leitura por genero (2026)',legend:{position:'bottom'},colors:CORES,height:300,pieHole:0.4});
+var d4 = google.visualization.arrayToDataTable([['','Voce','Media dos leitores'],['Livros concluidos',8,6.90]]);
+new google.visualization.ColumnChart(document.getElementById('g4')).draw(d4, {title:'Livros concluidos: voce x media',legend:{position:'bottom'},colors:CORES,height:300,vAxis:{minValue:0},hAxis:{minValue:0}});
+var d5 = google.visualization.arrayToDataTable([['','Voce','Media dos leitores'],['Minutos de uso',1364,627.80]]);
+new google.visualization.ColumnChart(document.getElementById('g5')).draw(d5, {title:'Minutos de uso: voce x media',legend:{position:'bottom'},colors:CORES,height:300,vAxis:{minValue:0},hAxis:{minValue:0}});
+var d6 = google.visualization.arrayToDataTable([['Livro','Autor','Genero','Nota media'],['O Último Satélite','Carlos Mendes','Ficção científica',5.00],['Coração de Papel','Fernanda Dias','Romance',4.40],['Memórias de uma Cozinheira','Juliana Costa','Biografia',3.33]]);
+document.getElementById('g6').innerHTML = '<h3>Baseado no seu genero preferido (Tecnologia) e nas melhores notas</h3><div id="t6"></div>';
+new google.visualization.Table(document.getElementById('t6')).draw(d6, {width:'100%',allowHtml:false});
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Retrospectiva 2026 - Rafael Lima</h1><p>Seu resumo de leitura na Biblioteca Digital</p></header>
+<section class="indicadores">
+<div class="indicador"><span>Tempo no sistema</span><b>22 h 44 min</b></div>
+<div class="indicador"><span>Livros concluidos</span><b>8</b></div>
+<div class="indicador"><span>Livro mais lido</span><b>Código e Café</b></div>
+<div class="indicador"><span>Genero preferido</span><b>Tecnologia</b></div>
+<div class="indicador"><span>Sua posicao</span><b>1o de 11</b></div>
+</section>
+<h2>Sua evolucao em 2026</h2>
+<div class="grade">
+<div class="cartao"><div id="g1"></div></div>
+<div class="cartao"><div id="g2"></div></div>
+<div class="cartao"><div id="g3"></div></div>
+</div>
+<h2>Comparacao com outros leitores (2026)</h2>
+<div class="grade">
+<div class="cartao"><div id="g4"></div></div>
+<div class="cartao"><div id="g5"></div></div>
+</div>
+<h2>Recomendacoes para voce</h2>
+<div class="grade">
+<div class="cartao larga"><div id="g6"></div></div>
+</div>
+</main>
+</body>
+</html>

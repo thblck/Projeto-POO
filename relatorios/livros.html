@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatorio de livros</title>
+<style>
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f4f6fa;color:#1f2937}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+header h1{margin:0 0 4px;font-size:28px}header p{margin:0 0 20px;color:#6b7280}
+h2{margin:32px 0 12px;font-size:20px;border-left:4px solid #2f6fed;padding-left:10px}
+.indicadores{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.indicador{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.indicador span{display:block;font-size:13px;color:#6b7280}.indicador b{font-size:24px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.cartao{background:#fff;border-radius:10px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:auto}
+.cartao.larga{grid-column:1/-1}.cartao h3{margin:4px 8px 10px;font-size:16px}
+@media(max-width:480px){.grade{grid-template-columns:1fr}}
+</style>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
+<script>
+var CORES = ['#2f6fed','#f59e0b','#10b981','#ef4444','#8b5cf6','#06b6d4','#84cc16','#ec4899'];
+google.charts.load('current', {packages: ['corechart', 'table']});
+google.charts.setOnLoadCallback(desenhar);
+function desenhar() {
+var d1 = google.visualization.arrayToDataTable([['Livro','Nota media'],['A Cidade dos Relógios Parados',4.00],['Cartas para Ninguém',3.80],['O Último Satélite',5.00],['Código e Café',4.20],['Sombras na Biblioteca',3.60],['Versos de Maré Baixa',5.00],['Memórias de uma Cozinheira',3.33],['O Reino de Vidro',4.17],['Órbitas Esquecidas',4.57],['Algoritmos para Iniciantes',4.17],['Coração de Papel',4.40],['A Casa do Fim da Rua',4.50],['Diário de um Programador',3.40],['Poemas do Entardecer',4.00]]);
+new google.visualization.BarChart(document.getElementById('g1')).draw(d1, {title:'Nota media por livro',legend:{position:'bottom'},colors:CORES,height:300,vAxis:{minValue:0},hAxis:{minValue:0}});
+var d2 = google.visualization.arrayToDataTable([['Livro','Sessoes de leitura','Comentarios'],['A Cidade dos Relógios Parados',10,2],['Cartas para Ninguém',8,1],['O Último Satélite',9,3],['Código e Café',9,1],['Sombras na Biblioteca',9,1],['Versos de Maré Baixa',9,1],['Memórias de uma Cozinheira',9,2],['O Reino de Vidro',9,2],['Órbitas Esquecidas',10,3],['Algoritmos para Iniciantes',9,1],['Coração de Papel',10,2],['A Casa do Fim da Rua',11,2],['Diário de um Programador',8,2],['Poemas do Entardecer',9,2]]);
+new google.visualization.BarChart(document.getElementById('g2')).draw(d2, {title:'Sessoes de leitura e comentarios por livro',legend:{position:'bottom'},colors:CORES,height:300,vAxis:{minValue:0},hAxis:{minValue:0}});
+var d3 = google.visualization.arrayToDataTable([['Livro','Autor','Genero','Publicado em','Capitulos','Avaliacoes','Nota media','Comentarios','Sessoes'],['A Cidade dos Relógios Parados','Marina Alves','Fantasia','02/01/2026 10:00',3,5,4.00,2,10],['Cartas para Ninguém','Marina Alves','Romance','05/03/2026 10:00',3,5,3.80,1,8],['O Último Satélite','Carlos Mendes','Ficção científica','08/02/2026 10:00',3,6,5.00,3,9],['Código e Café','Carlos Mendes','Tecnologia','11/04/2026 10:00',3,5,4.20,1,9],['Sombras na Biblioteca','Rafael Lima','Terror','14/05/2026 10:00',3,5,3.60,1,9],['Versos de Maré Baixa','Juliana Costa','Poesia','17/03/2026 10:00',3,5,5.00,1,9],['Memórias de uma Cozinheira','Juliana Costa','Biografia','20/06/2026 10:00',3,6,3.33,2,9],['O Reino de Vidro','Camila Rocha','Fantasia','23/04/2026 10:00',3,6,4.17,2,9],['Órbitas Esquecidas','Camila Rocha','Ficção científica','26/07/2026 10:00',3,7,4.57,3,10],['Algoritmos para Iniciantes','Lucas Ferreira','Tecnologia','04/02/2026 10:00',3,6,4.17,1,9],['Coração de Papel','Fernanda Dias','Romance','07/08/2026 10:00',3,5,4.40,2,10],['A Casa do Fim da Rua','Thiago Martins','Terror','10/09/2026 10:00',3,6,4.50,2,11],['Diário de um Programador','Lucas Ferreira','Tecnologia','13/10/2026 10:00',3,5,3.40,2,8],['Poemas do Entardecer','Larissa Gomes','Poesia','16/10/2026 10:00',3,5,4.00,2,9]]);
+document.getElementById('g3').innerHTML = '<h3>Todos os livros publicados</h3><div id="t3"></div>';
+new google.visualization.Table(document.getElementById('t3')).draw(d3, {width:'100%',allowHtml:false});
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Relatorio de livros</h1><p>Avaliacoes, leituras e comentarios de cada livro publicado</p></header>
+<section class="indicadores">
+<div class="indicador"><span>Livros publicados</span><b>14</b></div>
+<div class="indicador"><span>Capitulos</span><b>44</b></div>
+<div class="indicador"><span>Sessoes de leitura</span><b>129</b></div>
+</section>
+<h2>Graficos</h2>
+<div class="grade">
+<div class="cartao"><div id="g1"></div></div>
+<div class="cartao"><div id="g2"></div></div>
+</div>
+<h2>Relatorio</h2>
+<div class="grade">
+<div class="cartao larga"><div id="g3"></div></div>
+</div>
+</main>
+</body>
+</html>

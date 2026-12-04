@@ -1,0 +1,107 @@
+@startuml
+title Biblioteca Digital - Diagrama Entidade-Relacionamento
+hide circle
+skinparam linetype ortho
+
+entity usuario {
+  * codigo : INT <<PK>>
+  --
+  * nome : VARCHAR(150)
+  * login : VARCHAR(40) <<UK>>
+  * senha : VARCHAR(60)
+  * bio : TEXT
+  * papel : VARCHAR(30)
+  * dataCadastro : DATETIME
+}
+entity livro {
+  * codigo : INT <<PK>>
+  --
+  * codigoAutor : INT <<FK>>
+  * titulo : VARCHAR(150)
+  * genero : VARCHAR(30)
+  * descricao : TEXT
+  * status : VARCHAR(30)
+  dataPublicacao : DATETIME
+}
+entity capitulo {
+  * codigo : INT <<PK>>
+  --
+  * codigoLivro : INT <<FK,UK>>
+  * numero : INT <<UK>>
+  * titulo : VARCHAR(150)
+  * texto : TEXT
+}
+entity leitura {
+  * codigo : INT <<PK>>
+  --
+  * codigoUsuario : INT <<FK>>
+  * codigoLivro : INT <<FK>>
+  * inicio : DATETIME
+  * fim : DATETIME
+  * ultimoCapitulo : INT
+  * concluiu : INT
+}
+entity avaliacao {
+  * codigo : INT <<PK>>
+  --
+  * codigoUsuario : INT <<FK,UK>>
+  * codigoLivro : INT <<FK,UK>>
+  * nota : INT
+  * resenha : TEXT
+  * dataHora : DATETIME
+}
+entity postagem {
+  * codigo : INT <<PK>>
+  --
+  * codigoUsuario : INT <<FK>>
+  codigoPai : INT <<FK>>
+  * tipo : VARCHAR(30)
+  * texto : TEXT
+  * dataHora : DATETIME
+}
+entity comentario {
+  * codigo : INT <<PK>>
+  --
+  * codigoUsuario : INT <<FK>>
+  * codigoLivro : INT <<FK>>
+  * texto : TEXT
+  * dataHora : DATETIME
+}
+entity curtida {
+  * codigo : INT <<PK>>
+  --
+  * codigoUsuario : INT <<FK,UK>>
+  * codigoPostagem : INT <<FK,UK>>
+  * dataHora : DATETIME
+}
+entity seguidor {
+  * codigo : INT <<PK>>
+  --
+  * codigoSeguidor : INT <<FK,UK>>
+  * codigoSeguido : INT <<FK,UK>>
+  * dataHora : DATETIME
+}
+entity acesso {
+  * codigo : INT <<PK>>
+  --
+  * codigoUsuario : INT <<FK>>
+  * inicio : DATETIME
+  * fim : DATETIME
+}
+
+usuario ||--o{ livro : escreve
+livro ||--o{ capitulo : possui
+usuario ||--o{ leitura : realiza
+livro ||--o{ leitura : e lido em
+usuario ||--o{ avaliacao : faz
+livro ||--o{ avaliacao : recebe
+usuario ||--o{ comentario : escreve
+livro ||--o{ comentario : recebe
+usuario ||--o{ postagem : publica
+postagem |o--o{ postagem : resposta a
+usuario ||--o{ curtida : da
+postagem ||--o{ curtida : recebe
+usuario ||--o{ seguidor : segue (codigoSeguidor)
+usuario ||--o{ seguidor : e seguido (codigoSeguido)
+usuario ||--o{ acesso : registra
+@enduml

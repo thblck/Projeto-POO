@@ -1,0 +1,104 @@
+@startuml
+title Biblioteca Digital - Persistencia (padrao DTO, DAO e BO da aula de MVC)
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "com.classes.view / com.classes.main (VIEW e CONTROLE)" {
+  class MainBibliotecaDigital
+  class MainPopularBanco
+  class MainRelatorioAdmin
+  class "MainTeste<Entidade>" as MainTeste
+  class Principal
+}
+package "com.classes.relatorio" {
+  class RelatorioAdmin
+  class RelatorioLivros
+  class RelatorioEngajamento
+  class RelatorioRetrospectiva
+}
+package "com.classes.util" {
+  class PaginaGoogleCharts {
+    + addIndicador(rotulo, valor)
+    + addGrafico(tipo, titulo, cabecalho, linhas)
+    + salvar(caminho)
+  }
+}
+package "com.classes (fabrica)" {
+  class Fabrica {
+    + {static} livroBO() : LivroBO
+    + {static} usuarioBO() : UsuarioBO
+    + ...
+  }
+}
+package "com.classes.BO (regras de negocio)" {
+  class LivroBO {
+    - p : IPersistenciaLivro
+    + LivroBO(p : IPersistenciaLivro)
+    + inserir(livro) : boolean
+    + publicar(livro) : boolean
+    + pesquisarPublicados() : List<Livro>
+  }
+  class EstatisticaBO
+  class RetrospectivaBO {
+    + gerar(usuario, ano, mes) : Retrospectiva
+  }
+}
+package "com.interfaces" {
+  interface IPersistenciaLivro {
+    + inserir(livro) : boolean
+    + alterar(livro) : boolean
+    + excluir(livro) : boolean
+    + procurarPorCodigo(livro) : Livro
+    + existe(livro) : boolean
+    + pesquisarPorAutor(codigoAutor) : List<Livro>
+    + pesquisarPorStatus(status) : List<Livro>
+    + pesquisarTodos() : List<Livro>
+  }
+}
+package "com.classes.DAO.MySQL" {
+  class LivroDAOMySQL {
+    - NOMEDATABELA : String
+    + inserir(livro) : boolean
+    + pesquisarTodos() : List<Livro>
+  }
+}
+package "com.classes.DTO" {
+  class Livro
+  class Retrospectiva
+}
+package "com.classes.Conexao" {
+  class Conexao {
+    + {static} conectar() : Connection
+  }
+}
+
+MainBibliotecaDigital ..> Principal
+Principal ..> Fabrica
+MainPopularBanco ..> Fabrica
+MainTeste ..> LivroBO
+MainTeste ..> LivroDAOMySQL
+MainRelatorioAdmin ..> RelatorioAdmin
+RelatorioAdmin ..> EstatisticaBO
+RelatorioAdmin ..> PaginaGoogleCharts
+RelatorioLivros ..> PaginaGoogleCharts
+RelatorioEngajamento ..> PaginaGoogleCharts
+RelatorioRetrospectiva ..> PaginaGoogleCharts
+RelatorioRetrospectiva ..> RetrospectivaBO
+Fabrica ..> LivroBO : cria
+Fabrica ..> LivroDAOMySQL : cria
+LivroBO ..|> IPersistenciaLivro
+LivroDAOMySQL ..|> IPersistenciaLivro
+LivroBO o--> "1" IPersistenciaLivro : p
+LivroDAOMySQL ..> Conexao
+LivroDAOMySQL ..> Livro
+LivroBO ..> Livro
+EstatisticaBO ..> Fabrica
+RetrospectivaBO ..> Fabrica
+RetrospectivaBO ..> Retrospectiva
+note bottom of LivroBO
+  O mesmo padrao se repete para as 10 entidades:
+  Usuario, Livro, Capitulo, Leitura, Avaliacao,
+  Postagem, Comentario, Curtida, Seguidor e Acesso.
+end note
+@enduml

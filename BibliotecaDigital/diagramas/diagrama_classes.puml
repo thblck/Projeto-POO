@@ -1,0 +1,160 @@
+@startuml
+title Biblioteca Digital - Diagrama de Classes (pacote com.classes.DTO)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+
+interface IExibivel <<interface>> {
+  + exibir() : String
+}
+abstract class Usuario {
+  - codigo : int
+  - nome : String
+  - login : String
+  - senha : String
+  - bio : String
+  - papel : Papel
+  - dataCadastro : LocalDateTime
+  + podeVerPainel() : boolean
+  + toString() : String
+}
+class Livro {
+  - codigo : int
+  - codigoAutor : int
+  - titulo : String
+  - genero : Genero
+  - descricao : String
+  - status : StatusLivro
+  - dataPublicacao : LocalDateTime
+  - capitulos : List<Capitulo>
+  + exibir() : String
+}
+class Capitulo {
+  - codigo : int
+  - codigoLivro : int
+  - numero : int
+  - titulo : String
+  - texto : String
+  + exibir() : String
+}
+class Leitura {
+  - codigo : int
+  - codigoUsuario : int
+  - codigoLivro : int
+  - inicio : LocalDateTime
+  - fim : LocalDateTime
+  - ultimoCapitulo : int
+  - concluiu : int
+}
+class Avaliacao {
+  - codigo : int
+  - codigoUsuario : int
+  - codigoLivro : int
+  - nota : int
+  - resenha : String
+  - dataHora : LocalDateTime
+  + exibir() : String
+}
+class Postagem {
+  - codigo : int
+  - codigoUsuario : int
+  - codigoPai : Integer
+  - tipo : TipoPostagem
+  - texto : String
+  - dataHora : LocalDateTime
+  + exibir() : String
+}
+class Comentario {
+  - codigo : int
+  - codigoUsuario : int
+  - codigoLivro : int
+  - texto : String
+  - dataHora : LocalDateTime
+  + exibir() : String
+}
+class Curtida {
+  - codigo : int
+  - codigoUsuario : int
+  - codigoPostagem : int
+  - dataHora : LocalDateTime
+}
+class Seguidor {
+  - codigo : int
+  - codigoSeguidor : int
+  - codigoSeguido : int
+  - dataHora : LocalDateTime
+}
+class Acesso {
+  - codigo : int
+  - codigoUsuario : int
+  - inicio : LocalDateTime
+  - fim : LocalDateTime
+}
+class Leitor {
+  + podeVerPainel() : boolean
+}
+class Administrador {
+  + podeVerPainel() : boolean
+}
+enum Papel {
+  LEITOR
+  ADMINISTRADOR
+}
+enum Genero {
+  ROMANCE
+  FANTASIA
+  FICCAO_CIENTIFICA
+  TERROR
+  POESIA
+  BIOGRAFIA
+  TECNOLOGIA
+  OUTRO
+}
+enum StatusLivro {
+  RASCUNHO
+  PUBLICADO
+}
+enum TipoPostagem {
+  INFORMACAO
+  PERGUNTA
+  RESPOSTA
+}
+
+' --- Generalizacao (heranca)
+Usuario <|-- Leitor
+Usuario <|-- Administrador
+
+' --- Realizacao da interface
+IExibivel <|.. Livro
+IExibivel <|.. Capitulo
+IExibivel <|.. Postagem
+IExibivel <|.. Comentario
+IExibivel <|.. Avaliacao
+
+' --- Agregacao: autor e livro existem isoladamente
+Usuario "1" o-- "0..*" Livro : escreve >
+
+' --- Composicao: o capitulo so existe dentro do livro
+Livro "1" *-- "0..*" Capitulo : possui >
+
+' --- Associacoes
+Usuario "1" -- "0..*" Leitura : realiza >
+Livro "1" -- "0..*" Leitura : e lido em >
+Usuario "1" -- "0..*" Avaliacao : faz >
+Livro "1" -- "0..*" Avaliacao : recebe >
+Usuario "1" -- "0..*" Comentario : escreve >
+Livro "1" -- "0..*" Comentario : recebe >
+Usuario "1" -- "0..*" Postagem : publica >
+Postagem "0..1" -- "0..*" Postagem : resposta a >
+Usuario "1" -- "0..*" Curtida : da >
+Postagem "1" -- "0..*" Curtida : recebe >
+Usuario "1 seguidor" -- "0..*" Seguidor : segue >
+Usuario "1 seguido" -- "0..*" Seguidor : e seguido por >
+Usuario "1" -- "0..*" Acesso : registra >
+
+' --- Dependencias (uso dos enums)
+Usuario ..> Papel
+Livro ..> Genero
+Livro ..> StatusLivro
+Postagem ..> TipoPostagem
+@enduml
